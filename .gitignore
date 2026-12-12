@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log
+scratch-cleanup-*.sql
+.DS_Store

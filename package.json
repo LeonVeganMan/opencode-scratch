@@ -1,0 +1,39 @@
+{
+  "name": "opencode-scratch",
+  "version": "0.1.0",
+  "description": "TUI commands to start a scratch chat without a project, then promote or delete it",
+  "type": "module",
+  "exports": {
+    "./tui": "./tui.ts"
+  },
+  "files": [
+    "tui.ts",
+    "src"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "build": "bun build tui.ts --target=node --external '*'",
+    "check": "bun test && bun run build"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "scratch",
+    "session",
+    "project"
+  ],
+  "license": "MIT",
+  "author": "Leonardo Cosmai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonVeganMan/opencode-scratch.git"
+  },
+  "homepage": "https://github.com/LeonVeganMan/opencode-scratch#readme",
+  "devDependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
