@@ -13,6 +13,10 @@ opencode plugin add opencode-scratch
 
 Then restart the TUI: TUI plugins live in the client process.
 
+This is a TUI-only plugin: it registers in `cli.json`, not in the server `plugins` list of
+`opencode.json`. Put it in the wrong list and the server loader reports
+"Plugin entrypoint not found".
+
 Requires OpenCode 2.5 or later. TUI only; there is no Desktop GUI part. Tested on Linux; the paths are
 plain Node paths, so macOS should work and Windows is untested.
 
@@ -27,6 +31,10 @@ plain Node paths, so macOS should work and Windows is untested.
 - `/scratch-delete` — delete the current scratch folder and its sessions, after a confirmation.
 
 Only sessions below the scratch root can be promoted or deleted.
+
+Deleting a scratch chat removes its sessions and folder. The folder may linger in the project list
+until the TUI restarts; after a restart it is gone. There is no project-delete API, and none is
+needed.
 
 ## Config
 
