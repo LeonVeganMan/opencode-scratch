@@ -36,9 +36,10 @@ jobs:
           test "$tag" = "$package"
       # OIDC only: no long-lived npm token is stored. Configure the trusted
       # publisher on npmjs.com (repo + this workflow file) or the publish fails
-      # with "403 OIDC permission denied".
+      # with "403 OIDC permission denied". No --provenance: npm does not
+      # support provenance from private source repositories.
       - name: Publish to npm
-        run: npm publish --access public --provenance
+        run: npm publish --access public
       - name: Create GitHub Release
         if: github.ref_type == 'tag'
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
