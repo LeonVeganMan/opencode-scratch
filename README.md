@@ -5,7 +5,7 @@ TUI commands for OpenCode: start a chat without creating a project, and promote 
 OpenCode asks for a directory before it opens a session. Scratch gives you one folder per idea under
 `~/scratch`, no git, and turns it into a real project when the idea survives.
 
-![The /scratch-list dialog](screen/scratch-list.png)
+![The /scratch-list dialog](https://raw.githubusercontent.com/LeonVeganMan/opencode-scratch/main/screen/scratch-list.png)
 
 ## Install
 
