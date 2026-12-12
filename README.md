@@ -38,19 +38,6 @@ Only sessions below the scratch root can be promoted or deleted.
 
 Both fields are optional; `~` is expanded.
 
-## Cleanup
-
-`cleanup-projects.sh` removes project rows for scratch folders that no longer exist and have no
-sessions. The OpenCode API has no project delete/archive, so this is the only cleanup and it works on
-the database:
-
-```bash
-./cleanup-projects.sh            # dry run
-./cleanup-projects.sh --apply    # writes a row-level .sql backup first
-```
-
-Restart the OpenCode service afterwards: the project list is cached in memory.
-
 ## Development
 
 ```bash
