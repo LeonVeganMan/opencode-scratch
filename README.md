@@ -1,6 +1,6 @@
 # opencode-scratch
 
-TUI commands for OpenCode: start a chat without creating a project, and promote it to one later.
+Commands for the OpenCode TUI and Desktop: start a chat without creating a project, and promote it to one later.
 
 OpenCode asks for a directory before it opens a session. Scratch gives you one folder per idea under
 `~/scratch`, no git, and turns it into a real project when the idea survives.
@@ -13,13 +13,14 @@ OpenCode asks for a directory before it opens a session. Scratch gives you one f
 opencode plugin add opencode-scratch
 ```
 
-Then restart the TUI: TUI plugins live in the client process.
+Then restart the TUI: TUI plugins live in the client process. Desktop loads the GUI part on its own;
+approve its `process` and `server-write` capabilities the first time it asks.
 
-This is a TUI-only plugin: it registers in `cli.json`, not in the server `plugins` list of
-`opencode.json`. Put it in the wrong list and the server loader reports
-"Plugin entrypoint not found".
+The package registers in `opencode.json` (it has a server part): the TUI loads its TUI part from there
+and Desktop its GUI part — the same slash commands (`/scratch`, `/scratch-list`, `/scratch-promote`,
+`/scratch-delete`) in both clients.
 
-Requires OpenCode 2.5 or later. TUI only; there is no Desktop GUI part. Tested on Linux; the paths are
+Requires OpenCode 2.5 or later. Tested on Linux; the paths are
 plain Node paths, so macOS should work and Windows is untested.
 
 ## Commands
@@ -40,7 +41,7 @@ needed.
 
 ## Config
 
-`~/.config/opencode/opencode-scratch.json`, read once per TUI run:
+`~/.config/opencode/opencode-scratch.json`, read once per plugin load:
 
 ```json
 { "root": "~/scratch", "work": "~/work" }

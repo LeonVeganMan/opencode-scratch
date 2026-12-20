@@ -1,0 +1,7 @@
+id = "opencode-scratch"
+name = "Scratch"
+version = "1.0.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Start a chat under ~/scratch without a project; promote or delete it later"
+capabilities = ["process", "server-write"]

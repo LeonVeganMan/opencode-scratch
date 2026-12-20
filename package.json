@@ -4,11 +4,14 @@
   "description": "TUI commands to start a scratch chat without a project, then promote or delete it",
   "type": "module",
   "exports": {
-    "./tui": "./tui.ts"
+    ".": "./src/server.ts",
+    "./tui": "./tui.ts",
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
     "tui.ts",
-    "src"
+    "src",
+    "gui"
   ],
   "scripts": {
     "test": "bun test",
