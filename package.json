@@ -1,6 +1,6 @@
 {
   "name": "opencode-scratch",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "TUI commands to start a scratch chat without a project, then promote or delete it",
   "type": "module",
   "exports": {
